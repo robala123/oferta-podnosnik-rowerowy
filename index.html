@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt oferty: podnośnik rowerowy ścienny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#E9ECEF; --paper:#FFFFFF; --ink:#15191E; --ink2:#454C55; --steel:#6B7480;
+  --line:#D3D8DD; --line2:#E7EAED; --petrol:#0F5D6B; --signal:#F5C518; --signal-soft:#FFF4C7; --red:#B3261E;
+  --cond:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.sheet{max-width:1080px;margin:0 auto;background:var(--paper);min-height:100vh}
+.pad{padding-left:56px;padding-right:56px}
+
+/* nagłówek */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.head p{margin:0;font-size:15px;color:var(--steel)}
+.head h1{margin:2px 0 0;font:600 22px/1.2 var(--cond);letter-spacing:.005em}
+.author{text-align:right;font-size:15px;color:var(--steel);white-space:nowrap}
+.author b{display:block;color:var(--ink);font-weight:500}
+
+/* przełącznik rynku */
+.market{display:flex;gap:28px;padding-top:26px}
+.market button{background:none;border:0;padding:0 0 6px;font:600 19px/1 var(--cond);color:var(--steel);border-bottom:3px solid transparent}
+.market button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--signal)}
+.market button:hover{color:var(--ink)}
+
+/* tytuł jako główny element */
+.hero{padding-top:30px;padding-bottom:34px}
+.hero .lbl{font-size:15px;color:var(--steel);margin:0 0 10px}
+.title{margin:0;font:700 44px/1.08 var(--cond);letter-spacing:-.005em;max-width:20em;text-wrap:balance}
+.title.de{font-size:34px;max-width:26em}
+.ruler{margin-top:22px;max-width:640px}
+.ruler-track{position:relative;height:10px;background:var(--line2)}
+.ruler-fill{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.ruler-fill.over{background:var(--red)}
+.ruler-ticks{position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 1px),rgba(255,255,255,.9) calc(10% - 1px) 10%)}
+.ruler-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:15px;color:var(--steel);font-variant-numeric:tabular-nums}
+.ruler-meta b{color:var(--ink);font-weight:600}
+
+.copy{background:none;border:0;padding:2px 0;font-size:15px;font-weight:500;color:var(--petrol);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.copy:hover{text-decoration-thickness:2px}
+.copy.done{color:var(--ink);text-decoration:none}
+
+/* do ustalenia */
+.check{background:var(--signal-soft);padding-top:26px;padding-bottom:26px}
+.check h2{margin:0 0 16px;font:600 24px/1.2 var(--cond)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.check h3{margin:0 0 6px;font-size:17px;font-weight:600}
+.check p{margin:0;color:var(--ink2);font-size:16px}
+.check details{margin-top:18px;border-top:1px solid rgba(21,25,30,.12);padding-top:14px}
+.check summary{cursor:pointer;font-weight:500;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:8px}
+.check summary::-webkit-details-marker{display:none}
+.check summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;font-size:14px;line-height:1}
+.check details[open] summary::before{content:"\2212"}
+.check details ul{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px}
+.check details li{margin:6px 0}
+mark{background:var(--signal);color:var(--ink);padding:0 4px;border-radius:2px;font-size:.88em;font-weight:500;white-space:nowrap}
+
+/* treść */
+.body{display:grid;grid-template-columns:290px minmax(0,1fr);gap:56px;padding-top:44px;padding-bottom:64px}
+.side{position:sticky;top:20px;align-self:start}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
+.blk-h h2{margin:0;font:600 22px/1.2 var(--cond)}
+dl.params{margin:0;font-size:15.5px}
+dl.params div{padding:9px 0;border-top:1px solid var(--line2)}
+dl.params div:last-child{border-bottom:1px solid var(--line2)}
+dt{color:var(--steel);font-size:14px}
+dd{margin:2px 0 0;font-weight:500}
+.note-side{margin-top:18px;font-size:14.5px;color:var(--steel)}
+
+.sec{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start;padding:28px 0;border-top:1px solid var(--line2)}
+.sec:first-of-type{border-top:0;padding-top:4px}
+.sec figure{margin:0}
+.sec figure svg{display:block;width:100%;height:auto;background:#F3F5F6}
+.sec figcaption{font-size:13.5px;color:var(--steel);margin-top:6px}
+.sec h3{margin:0 0 8px;font:600 25px/1.15 var(--cond)}
+.sec p{margin:0 0 10px;color:var(--ink2)}
+.sec ul{margin:6px 0 0;padding-left:18px;color:var(--ink2)}
+.sec li{margin:4px 0}
+
+/* amazon */
+.bp{list-style:none;margin:0;padding:0}
+.bp li{padding:16px 0;border-top:1px solid var(--line2)}
+.bp li:first-child{border-top:0;padding-top:4px}
+.bp .k{display:block;font:600 15px/1.3 var(--cond);color:var(--steel);margin-bottom:4px}
+.bp .len{display:block;font-size:13.5px;color:var(--steel);margin-top:4px;font-variant-numeric:tabular-nums}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal figure{margin:0}
+.gal svg{display:block;width:100%;height:auto;background:#F3F5F6}
+.gal figure.main svg{background:#fff;outline:1px solid var(--line)}
+.gal figcaption{font-size:13.5px;color:var(--steel);margin-top:6px;line-height:1.35}
+.desc p{color:var(--ink2);margin:0 0 12px}
+.kw{font-size:15.5px;line-height:1.6;background:var(--base);padding:12px 14px;word-break:break-word;margin:0}
+.gap{height:40px}
+
+.foot{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;color:var(--steel);font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;font-size:15px;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(21,25,30,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal .box{background:#fff;max-width:640px;width:100%;padding:20px}
+.modal textarea{width:100%;height:240px;font:15px/1.5 Barlow,Arial,sans-serif;border:1px solid var(--line);padding:10px}
+.modal .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+
+@media (max-width:900px){
+  .pad{padding-left:22px;padding-right:22px}
+  .title{font-size:34px}
+  .title.de{font-size:27px}
+  .check-grid{grid-template-columns:1fr;gap:18px}
+  .body{grid-template-columns:1fr;gap:40px;padding-top:32px}
+  .side{position:static}
+  .sec{grid-template-columns:1fr;gap:14px}
+  .sec figure{max-width:420px}
+}
+@media (max-width:520px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .head{flex-direction:column;align-items:flex-start;gap:8px}
+  .author{text-align:left}
+  .title{font-size:29px}
+  .title.de{font-size:23px}
+  .market{gap:22px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="head pad">
+    <div>
+      <p>Projekt oferty do akceptacji</p>
+      <h1>Podnośnik rowerowy ścienny, Allegro i Amazon.de</h1>
+    </div>
+    <div class="author"><b>Tomasz Semeniuk</b>26 listopada 2026</div>
+  </header>
+
+  <div class="market pad" role="tablist" aria-label="Wersja oferty">
+    <button role="tab" aria-selected="true" data-tab="allegro" id="t-allegro">Allegro</button>
+    <button role="tab" aria-selected="false" data-tab="amazon" id="t-amazon">Amazon.de</button>
+  </div>
+
+  <!-- ALLEGRO -->
+  <div id="p-allegro" role="tabpanel" aria-labelledby="t-allegro">
+    <section class="hero pad">
+      <p class="lbl">Tytuł oferty na Allegro</p>
+      <h2 class="title" id="a-title"></h2>
+      <div class="ruler" data-for="a-title" data-max="75"></div>
+    </section>
+  </div>
+
+  <!-- AMAZON (hero) -->
+  <div id="p-amazon" role="tabpanel" aria-labelledby="t-amazon" hidden>
+    <section class="hero pad">
+      <p class="lbl">Titel na Amazon.de, w miejscu [Marke] wstawię nazwę Państwa marki</p>
+      <h2 class="title de" id="z-title" lang="de"></h2>
+      <div class="ruler" data-for="z-title" data-max="200"></div>
+    </section>
+  </div>
+
+  <section class="check pad" aria-labelledby="chk">
+    <h2 id="chk">Dwie sprawy do ustalenia przed wystawieniem</h2>
+    <div class="check-grid" id="checkMain"></div>
+    <details>
+      <summary>Pozostałe uwagi do obecnych ofert</summary>
+      <ul id="checkMore"></ul>
+    </details>
+  </section>
+
+  <!-- ALLEGRO body -->
+  <div class="body pad" id="b-allegro">
+    <aside class="side">
+      <div class="blk-h"><h2>Parametry</h2><button class="copy" data-copy="a-params">Kopiuj</button></div>
+      <dl class="params" id="a-params"></dl>
+      <p class="note-side"><mark>do potwierdzenia</mark> uzupełnię z karty produktu.</p>
+    </aside>
+    <div>
+      <div class="blk-h"><h2>Opis</h2><button class="copy" data-copy="a-desc">Kopiuj tekst opisu</button></div>
+      <div id="a-desc"></div>
+    </div>
+  </div>
+
+  <!-- AMAZON body -->
+  <div class="body pad" id="b-amazon" hidden>
+    <aside class="side">
+      <div class="blk-h"><h2>Suchbegriffe</h2><button class="copy" data-copy="z-kw">Kopiuj</button></div>
+      <p class="kw" id="z-kw" lang="de"></p>
+      <div class="ruler" data-for="z-kw" data-max="249" data-bytes="1"></div>
+      <p class="note-side">Słowa do ukrytego pola wyszukiwania. Nie powtarzają słów z tytułu, bo Amazon i tak je już uwzględnia.</p>
+    </aside>
+    <div>
+      <div class="blk-h"><h2>Zdjęcia w galerii</h2></div>
+      <div class="gal" id="z-gal"></div>
+      <div class="gap"></div>
+      <div class="blk-h"><h2>Bullet points</h2><button class="copy" data-copy="z-bullets">Kopiuj wszystkie</button></div>
+      <ol class="bp" id="z-bullets" lang="de"></ol>
+      <div class="gap"></div>
+      <div class="blk-h"><h2>Produktbeschreibung</h2><button class="copy" data-copy="z-desc">Kopiuj</button></div>
+      <div class="desc" id="z-desc" lang="de"></div>
+    </div>
+  </div>
+
+  <footer class="foot pad">
+    <span>Grafiki to schematy. W gotowej ofercie powstaną na zdjęciach produktu.</span>
+    <span>Treści do wgrania przez szablon w Base.</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <div class="row"><b id="mTitle">Zaznacz i skopiuj tekst</b><button class="copy" id="mClose">Zamknij</button></div>
+    <textarea id="mText" readonly></textarea>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var TBC='<mark>do potwierdzenia</mark>';
+/* ---------- grafiki (schematy) ---------- */
+var C={ink:"#15191E",mut:"#6B7480",acc:"#F5C518",rail:"#AEB5BD",bg:"#F3F5F6",wall:"#DDE1E5"};
+function bike(x,y,s,rot,col){
+  col=col||C.ink;
+  return '<g transform="translate('+x+','+y+') rotate('+rot+') scale('+s+')" fill="none" stroke="'+col+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+  '<circle cx="0" cy="0" r="34"/><circle cx="108" cy="0" r="34"/>'+
+  '<path d="M0 0 L46 2 L40 -48 Z M40 -48 L92 -46 L46 2 M92 -46 L108 0 M92 -46 L88 -58 L100 -60 M32 -54 L50 -54"/></g>';
+}
+function svgHero(){
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Schemat: rower zawieszony pionowo na podnośniku przy ścianie">'+
+  '<rect width="400" height="400" fill="'+C.bg+'"/><rect x="250" y="0" width="150" height="400" fill="'+C.wall+'"/>'+
+  '<line x1="0" y1="352" x2="400" y2="352" stroke="'+C.mut+'" stroke-width="2"/>'+
+  '<rect x="236" y="40" width="14" height="300" rx="3" fill="'+C.rail+'"/>'+
+  '<rect x="224" y="300" width="30" height="40" rx="4" fill="'+C.acc+'"/>'+
+  '<rect x="226" y="84" width="26" height="18" rx="3" fill="'+C.ink+'"/>'+
+  bike(205,300,1.1,-90)+
+  '<text x="24" y="48" font-family="Barlow Semi Condensed,Arial" font-size="28" font-weight="700" fill="'+C.ink+'">Rower w pionie,</text>'+
+  '<text x="24" y="80" font-family="Barlow Semi Condensed,Arial" font-size="28" font-weight="700" fill="'+C.ink+'">podłoga wolna</text></svg>';
+}
+function svgSteps(){
+  var st=[["1","Ustaw rower kołem","na podnośniku"],["2","Mechanizm unosi","rower do pionu"],["3","Rower stoi","stabilnie przy ścianie"]];
+  var g='';
+  st.forEach(function(s,i){var y=70+i*105;
+    g+='<circle cx="62" cy="'+y+'" r="26" fill="'+(i===1?C.acc:C.ink)+'"/><text x="62" y="'+(y+8)+'" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-size="28" fill="'+(i===1?C.ink:"#fff")+'">'+s[0]+'</text>'+
+    '<text x="108" y="'+(y-4)+'" font-family="Barlow Semi Condensed,Arial" font-size="26" font-weight="700" fill="'+C.ink+'">'+s[1]+'</text>'+
+    '<text x="108" y="'+(y+22)+'" font-family="Barlow Semi Condensed,Arial" font-size="23" fill="'+C.mut+'">'+s[2]+'</text>';
+    if(i<2)g+='<line x1="62" y1="'+(y+32)+'" x2="62" y2="'+(y+72)+'" stroke="'+C.rail+'" stroke-width="3" stroke-dasharray="4 6"/>';
+  });
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Trzy kroki zawieszania roweru"><rect width="400" height="400" fill="'+C.bg+'"/>'+g+
+  '<text x="34" y="372" font-family="Barlow Semi Condensed,Arial" font-size="19" fill="'+C.mut+'">bez prądu, bez dźwigania roweru na hak</text></svg>';
+}
+function svgWheels(){
+  var w=[["24″",36],["26″",39],["27,5″",41],["29″",44]], g='', x=60;
+  w.forEach(function(v){g+='<circle cx="'+x+'" cy="170" r="'+v[1]+'" fill="none" stroke="'+C.ink+'" stroke-width="5"/><circle cx="'+x+'" cy="170" r="5" fill="'+C.ink+'"/>'+
+    '<text x="'+x+'" y="262" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-size="22" fill="'+C.ink+'">'+v[0]+'</text>';x+=92;});
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Pasuje do kół 24 do 29 cali"><rect width="400" height="400" fill="'+C.bg+'"/>'+
+  '<text x="28" y="56" font-family="Barlow Semi Condensed,Arial" font-size="30" font-weight="700" fill="'+C.ink+'">Koła 24–29″</text>'+g+
+  '<rect x="28" y="300" width="344" height="64" rx="6" fill="#fff" stroke="'+C.rail+'"/>'+
+  '<text x="48" y="328" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">opony do 3″ szerokości</text>'+
+  '<text x="48" y="352" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.mut+'">szosa · MTB · trekking · e-bike do 30 kg</text></svg>';
+}
+function svgSpace(){
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Porównanie miejsca na podłodze: rower poziomo i pionowo"><rect width="400" height="400" fill="'+C.bg+'"/>'+
+  '<text x="28" y="52" font-family="Barlow Semi Condensed,Arial" font-size="28" font-weight="700" fill="'+C.ink+'">Widok z góry</text>'+
+  '<rect x="28" y="96" width="230" height="72" rx="4" fill="#fff" stroke="'+C.mut+'" stroke-dasharray="6 5"/>'+
+  bike(68,140,0.9,0,C.mut)+'<text x="266" y="138" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.mut+'">rower poziomo</text>'+
+  '<rect x="250" y="210" width="150" height="190" fill="'+C.wall+'"/>'+
+  '<rect x="188" y="210" width="62" height="64" rx="4" fill="'+C.acc+'" opacity=".9"/>'+
+  '<text x="28" y="236" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">rower w pionie</text>'+
+  '<text x="28" y="258" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">przy ścianie</text>'+
+  '<text x="28" y="338" font-family="Barlow Semi Condensed,Arial" font-size="40" font-weight="700" fill="'+C.ink+'">−40%</text>'+
+  '<text x="28" y="366" font-family="Barlow Semi Condensed,Arial" font-size="18" fill="'+C.mut+'">miejsca na podłodze (dane producenta)</text></svg>';
+}
+function svgDims(){
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Wymiary podnośnika"><rect width="400" height="400" fill="'+C.bg+'"/>'+
+  '<rect x="168" y="40" width="40" height="310" rx="5" fill="'+C.rail+'"/><rect x="150" y="300" width="76" height="50" rx="5" fill="'+C.acc+'"/>'+
+  '<g stroke="'+C.ink+'" stroke-width="1.6" fill="none"><line x1="112" y1="40" x2="112" y2="350"/><line x1="104" y1="40" x2="120" y2="40"/><line x1="104" y1="350" x2="120" y2="350"/>'+
+  '<line x1="150" y1="374" x2="226" y2="374"/><line x1="150" y1="366" x2="150" y2="382"/><line x1="226" y1="366" x2="226" y2="382"/></g>'+
+  '<text x="96" y="200" transform="rotate(-90 96 200)" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">176,2 cm</text>'+
+  '<text x="188" y="396" text-anchor="middle" font-family="Barlow Semi Condensed,Arial" font-size="18" fill="'+C.ink+'">35,7 cm</text>'+
+  '<text x="248" y="120" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">głębokość</text>'+
+  '<text x="248" y="144" font-family="Barlow Semi Condensed,Arial" font-size="21" fill="'+C.ink+'">18,3 cm</text></svg>';
+}
+
+/* ---------- treści Allegro ---------- */
+var A_TITLE='Podnośnik rowerowy ścienny pionowy do 30 kg koła 24-29" uchwyt na rower';
+var A_PARAMS=[
+  ["Stan","Nowy"],
+  ["Rodzaj","Uchwyt ścienny z podnośnikiem, przechowywanie pionowe"],
+  ["Maksymalne obciążenie","30 kg "+TBC],
+  ["Rozmiar kół","24–29″"],
+  ["Szerokość opony","do 3″ (ok. 76 mm)"],
+  ["Materiał","Aluminium anodowane, stal nierdzewna, tworzywo"],
+  ["Wymiary (dł. × szer. × wys.)","35,7 × 18,3 × 176,2 cm"],
+  ["Kolor","Srebrny / szary"],
+  ["Zasilanie","Nie wymaga prądu"],
+  ["Elementy montażowe w zestawie",TBC],
+  ["Waga produktu",TBC],
+  ["EAN","Własny, nadany przez sprzedawcę"]
+];
+var A_SECS=[
+  {img:svgHero,cap:"Grafika 1: główna, z hasłem",h:"Rower w pionie, podłoga wolna",p:["Podnośnik zawiesza rower pionowo przy ścianie, więc w garażu, piwnicy czy na balkonie zostaje więcej miejsca. Nie trzeba podnosić roweru na hak: wystarczy ustawić go na podnośniku, a mechanizm stopniowo uniesie go do pionu."]},
+  {img:svgSteps,cap:"Grafika 2: jak to działa",rev:1,h:"Trzy ruchy i rower wisi",p:["Ustawiasz rower kołem na podnośniku, a mechanizm stopniowo prowadzi go do pozycji pionowej. Zdejmowanie działa w odwrotnej kolejności."],ul:["działa mechanicznie, bez prądu","mniej dźwigania niż przy zwykłym haku","prosta obsługa dla każdego domownika"]},
+  {img:svgWheels,cap:"Grafika 3: zgodność z rowerami",h:"Pasuje do większości rowerów",p:["Obsługuje koła od 24 do 29 cali i opony o szerokości do 3 cali, czyli rowery szosowe, górskie, trekkingowe i lżejsze e-bike'i."],ul:["maksymalna waga roweru: 30 kg "+TBC,"wysokość opony do 86 mm"]},
+  {img:svgSpace,cap:"Grafika 4: oszczędność miejsca",rev:1,h:"Do 40% mniej zajętej podłogi",p:["Rower ustawiony w pionie zajmuje przy ścianie mniej miejsca niż ten sam rower oparty bokiem. Według producenta oszczędność sięga 40% powierzchni podłogi."]},
+  {img:svgDims,cap:"Grafika 5: wymiary",h:"Solidna konstrukcja na lata",p:["Szyna z anodowanego aluminium i elementy ze stali nierdzewnej dobrze znoszą warunki w garażu i piwnicy. Podnośnik montuje się do ściany w kilka minut, bez specjalistycznych narzędzi."],ul:["wymiary: 35,7 × 18,3 × 176,2 cm","montaż: ściana betonowa lub ceglana; do płyt g-k potrzebne są odpowiednie kołki","w zestawie: "+TBC]}
+];
+
+/* ---------- treści Amazon.de ---------- */
+var Z_TITLE='[Marke] Fahrradlift vertikal, Fahrrad Wandhalterung mit Hebehilfe bis 30 kg, für 24–29 Zoll Räder und Reifen bis 3 Zoll, platzsparender Fahrradhalter für Garage und Keller, silber-grau';
+var Z_BULLETS=[
+  'EINFACHES AUFHÄNGEN: Fahrrad mit dem Rad auf den Lift stellen, die Hebehilfe bringt es schrittweise in die senkrechte Position. Kein schweres Anheben auf einen Haken, ganz ohne Strom.',
+  'PLATZSPAREND: Senkrecht an der Wand gelagert benötigt das Fahrrad laut Hersteller bis zu 40 % weniger Bodenfläche. Ideal für Garage, Keller, Flur oder kleine Wohnungen.',
+  'PASST FÜR DIE MEISTEN FAHRRÄDER: Für Laufräder von 24 bis 29 Zoll und Reifen bis 3 Zoll Breite. Geeignet für Rennrad, Mountainbike, Trekkingrad und leichte E-Bikes bis 30 kg.',
+  'ROBUSTE MATERIALIEN: Schiene aus eloxiertem Aluminium und Teile aus Edelstahl, geeignet für den Einsatz in Garage und Keller.',
+  'SCHNELLE MONTAGE: In wenigen Minuten an Beton- oder Ziegelwand montiert, ohne Spezialwerkzeug. Maße: 35,7 × 18,3 × 176,2 cm.'
+];
+var Z_DESC=['<p><b>Mehr Platz, weniger Heben.</b> Der vertikale Fahrradlift hält Ihr Fahrrad sicher an der Wand und schafft Platz auf dem Boden. Sie stellen das Fahrrad auf den Lift, die Hebehilfe übernimmt den Rest.</p>',
+  '<p>Geeignet für Laufräder von 24 bis 29 Zoll und Reifen bis 3 Zoll Breite. Die Konstruktion aus eloxiertem Aluminium und Edelstahl ist für den Einsatz in Garage, Keller und Fahrradraum ausgelegt.</p>',
+  '<p><b>Technische Daten:</b> max. Belastung 30 kg, Maße 35,7 × 18,3 × 176,2 cm, Farbe silber-grau, kein Strom erforderlich.</p>'];
+var Z_KW='fahrradaufhängung fahrradständer senkrecht radhalter fahrradhaken mtb rennrad ebike aufbewahrung fahrradaufbewahrung wandmontage fahrradwandhalter hebevorrichtung';
+
+/* ---------- uwagi ---------- */
+var NOTES=[
+  ["Udźwig: 30 czy 32 kg?","Obecna oferta na Amazon.de podaje w tytule 32 kg, a w opisie 30 kg. Na Allegro są warianty 30 kg i 32 kg. W nowych ofertach trzeba podać jedną, sprawdzoną wartość, bo rozbieżność kończy się pytaniami klientów, a przy e-bike'ach także zwrotami."],
+  ["Własny EAN na Amazonie wymaga własnej marki","Amazon nie pozwala tworzyć drugiej strony produktu dla tego samego towaru tylko z innym EAN. Jeśli sprzedają Państwo pod własną marką (na opakowaniu lub produkcie), można założyć nową stronę produktu. W przeciwnym razie trzeba dołączyć do istniejącej oferty. Warto to ustalić na początku, bo od tego zależy zakres pracy na Amazonie."],
+  ["Błędne pole w obecnej ofercie Amazon","W szczegółach obecnej oferty pole „Typ serwisowania pojazdu” zawiera chińskie znaki zamiast tekstu. W nowej ofercie wszystkie atrybuty będą wypełnione po niemiecku."],
+  ["Język i rynek","Projekt zakłada Amazon.de po niemiecku i Allegro po polsku. Jeśli mają Państwo też Amazon.pl, przygotuję polską wersję na tej samej podstawie."],
+  ["Zdjęcia","Obecna oferta na Amazonie ma 7 zdjęć. Proponuję zdjęcie główne na białym tle (wymóg Amazona), 4–5 grafik z opisem jak w projekcie Allegro i 1–2 zdjęcia w użyciu, np. w garażu."]
+];
+
+
+/* ---------- galeria Amazon (wersje DE) ---------- */
+var DE=[["Rower w pionie,","Fahrrad senkrecht,"],["podłoga wolna","Boden frei"],["Ustaw rower kołem","Fahrrad mit dem Rad"],["na podnośniku","auf den Lift stellen"],
+["Mechanizm unosi","Die Hebehilfe hebt"],["rower do pionu","es in die Senkrechte"],["Rower stoi","Das Fahrrad steht"],["stabilnie przy ścianie","stabil an der Wand"],
+["bez prądu, bez dźwigania roweru na hak","ohne Strom, ohne schweres Heben"],["Koła 24","Räder 24"],["opony do 3″ szerokości","Reifen bis 3″ Breite"],
+["szosa · MTB · trekking · e-bike do 30 kg","Rennrad · MTB · E-Bike bis 30 kg"],["Widok z góry","Draufsicht"],["rower poziomo","waagerecht"],
+["rower w pionie","senkrecht"],["przy ścianie","an der Wand"],["miejsca na podłodze (dane producenta)","Bodenfläche (laut Hersteller)"],["głębokość","Tiefe"],
+["aria-label=\"","aria-label=\"DE: "]];
+function de(svg){DE.forEach(function(p){svg=svg.split(p[0]).join(p[1])});return svg}
+function svgMain(){
+  return '<svg viewBox="0 0 400 400" role="img" aria-label="Zdjęcie główne: produkt na białym tle"><rect width="400" height="400" fill="#fff"/>'+
+  '<rect x="186" y="30" width="28" height="320" rx="4" fill="'+C.rail+'"/><rect x="180" y="40" width="40" height="22" rx="3" fill="'+C.ink+'"/>'+
+  '<rect x="168" y="300" width="64" height="52" rx="5" fill="#C9CED3"/><rect x="176" y="306" width="48" height="10" rx="2" fill="'+C.mut+'"/>'+
+  '<ellipse cx="200" cy="362" rx="70" ry="6" fill="#EEF0F2"/></svg>';
+}
+var Z_GAL=[
+  [svgMain(),"Zdjęcie główne: sam produkt na białym tle, bez napisów (wymóg Amazona)"],
+  [de(svgHero()),"Rower zawieszony przy ścianie, hasło po niemiecku"],
+  [de(svgSteps()),"Jak to działa, 3 kroki"],
+  [de(svgWheels()),"Zgodność z rowerami"],
+  [de(svgSpace()),"Oszczędność miejsca"],
+  [de(svgDims()),"Wymiary"]
+];
+
+/* ---------- render ---------- */
+$("a-title").textContent=A_TITLE;
+$("a-params").innerHTML=A_PARAMS.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("");
+$("a-desc").innerHTML=A_SECS.map(function(s,i){
+  return '<article class="sec"><figure>'+s.img()+'<figcaption>'+s.cap+'</figcaption></figure><div><h3>'+s.h+'</h3>'+
+  s.p.map(function(x){return '<p>'+x+'</p>'}).join("")+(s.ul?'<ul>'+s.ul.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':'')+'</div></article>';
+}).join("");
+$("z-title").textContent=Z_TITLE;
+$("z-bullets").innerHTML=Z_BULLETS.map(function(b,i){var c=b.indexOf(":");return '<li><span class="k">Punkt '+(i+1)+'</span><span id="zb'+i+'">'+b+'</span><span class="len">'+b.length+' z 500 znaków</span></li>'}).join("");
+$("z-desc").innerHTML=Z_DESC.join("");
+$("z-gal").innerHTML=Z_GAL.map(function(g,i){return '<figure'+(i===0?' class="main"':'')+'>'+g[0]+'<figcaption>'+g[1]+'</figcaption></figure>'}).join("");
+$("z-kw").textContent=Z_KW;
+$("checkMain").innerHTML=NOTES.slice(0,2).map(function(n){return '<div><h3>'+n[0]+'</h3><p>'+n[1]+'</p></div>'}).join("");
+$("checkMore").innerHTML=NOTES.slice(2).map(function(n){return '<li><b>'+n[0]+'.</b> '+n[1]+'</li>'}).join("");
+
+document.querySelectorAll(".ruler").forEach(function(r){
+  var el=$(r.getAttribute("data-for")),max=+r.getAttribute("data-max"),bytes=r.hasAttribute("data-bytes");
+  var t=el.textContent.trim(),n=bytes?new TextEncoder().encode(t).length:t.length,pct=Math.min(100,n/max*100);
+  var copy=r.getAttribute("data-for")==="z-kw"?'':'<button class="copy" data-copy="'+r.getAttribute("data-for")+'">Kopiuj tytuł</button>';
+  r.innerHTML='<div class="ruler-track" role="img" aria-label="'+n+' z '+max+'"><div class="ruler-fill'+(n>max?' over':'')+'" style="width:'+pct+'%"></div><div class="ruler-ticks"></div></div>'+
+    '<div class="ruler-meta"><span><b>'+n+'</b> z '+max+(bytes?' bajtów':' znaków')+(n<=max?', mieści się w limicie':', za długi')+'</span>'+copy+'</div>';
+});
+
+/* ---------- przełącznik ---------- */
+function show(tab){
+  document.querySelectorAll('[role="tab"]').forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===tab))});
+  $("p-allegro").hidden=$("b-allegro").hidden=tab!=="allegro";
+  $("p-amazon").hidden=$("b-amazon").hidden=tab!=="amazon";
+  try{history.replaceState(null,"","#"+tab)}catch(e){}
+}
+document.querySelectorAll('[role="tab"]').forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab)})});
+if(location.hash==="#amazon")show("amazon");
+
+/* ---------- kopiowanie ---------- */
+function clean(x){return String(x).replace(/<mark>do potwierdzenia<\/mark>/g,"[do potwierdzenia]").replace(/<[^>]+>/g,"")}
+function textFor(id){
+  if(id==="a-params")return A_PARAMS.map(function(r){return r[0]+": "+clean(r[1])}).join("\n");
+  if(id==="z-bullets")return Z_BULLETS.join("\n");
+  if(id==="a-desc")return A_SECS.map(function(s){return s.h+"\n"+s.p.map(clean).join("\n")+(s.ul?"\n"+s.ul.map(function(x){return "- "+clean(x)}).join("\n"):"")}).join("\n\n");
+  if(id==="z-desc")return Z_DESC.map(clean).join("\n\n");
+  return $(id).textContent.trim();
+}
+function legacy(t){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy]"); if(!b)return;
+  var t=textFor(b.getAttribute("data-copy"));
+  var done=function(){var o=b.textContent;b.classList.add("done");b.textContent="Skopiowano";setTimeout(function(){b.classList.remove("done");b.textContent=o},1500)};
+  var fail=function(){if(legacy(t)){done();return}$("mText").value=t;$("modal").hidden=false;$("mText").focus();$("mText").select()};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fail)}else fail();
+});
+$("mClose").addEventListener("click",function(){$("modal").hidden=true});
+$("modal").addEventListener("click",function(e){if(e.target===this)this.hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("modal").hidden=true});
+})();
+</script>
+</body>
+</html>
